@@ -19,7 +19,7 @@ where
 }
 
 // A. Tracing feature enabled implementation
-#[cfg(feature = "tracing")]
+#[cfg(feature = "tracing_log")]
 impl<T, E> ResultExt<T, E> for Result<T, E>
 where
     E: std::fmt::Display,
@@ -70,7 +70,7 @@ where
 }
 
 // B. Tracing feature disabled implementation (uses color or plain println!)
-#[cfg(not(feature = "tracing"))]
+#[cfg(not(feature = "tracing_log"))]
 impl<T, E> ResultExt<T, E> for Result<T, E>
 where
     E: std::fmt::Display,
